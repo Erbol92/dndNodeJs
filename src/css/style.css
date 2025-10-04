@@ -1,0 +1,59 @@
+body {
+    background-color: rgb(16,122,187);
+    color: rgb(32, 29, 29);
+    font-family: "Lato", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+.task-block {
+    background-color: rgb(222,226,229);
+    flex: 1;
+}
+
+.add-card {
+    cursor: pointer;
+    
+}
+
+.cards {
+    display: grid;
+    margin: 5px;
+}
+
+.close {
+    cursor: pointer;
+    color: rgb(142,157,167);
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.task {
+    position: relative;
+    cursor: grab;
+    z-index: 100;
+}
+
+.draggable {
+    cursor: grabbing;
+    padding: 5px;
+    margin: 5px;
+    background-color: #f0f0f0;
+    border: 1px solid grey;
+    position: absolute;
+    transform: rotate(10deg)
+
+}
+
+.draggable:active   {
+    cursor: grabbing;
+    cursor: -moz-grabbing;
+    cursor: -webkit-grabbing;
+}
+
+.lie {
+    border: 1px solid grey;
+    z-index: 0;
+}
