@@ -1,10 +1,9 @@
+import { taskObj } from "./task";
 import { order } from "./otherFunc/getOrder";
 
-export class Card {
-  constructor() {
-    this._cards = [];
-  }
+// const task = new Task();
 
+export class AddCard {
   markup() {
     return `
             <textarea class="rounded-2 m-1" placeholder="Enter a title for this card..."></textarea>
@@ -12,62 +11,38 @@ export class Card {
         `;
   }
 
-  bindToDOM() {
+  bindToDOM(target) {
     //чистим все Add another card
     document.querySelectorAll(".cards").forEach((card) => card.remove());
     //создаем Add another card
     const card = document.createElement("div");
     card.classList.add("cards");
     card.innerHTML = this.markup();
-    return card;
+    target.appendChild(card);
+    const btn = card.querySelector("button");
+    const txtArea = card.querySelector("textarea");
+    txtArea.addEventListener("input", () => {
+      txtArea.value ? (btn.disabled = false) : (btn.disabled = true);
+    });
+
+    btn.addEventListener("click", (e) => this.btnClick(e, txtArea.value));
   }
 
-  buildTask(text) {
-    const subTask = document.createElement("div");
-    const closeSpan = this.createCloseSpan();
-    subTask.setAttribute("class", "rounded-1 bg-white  text-truncate task");
-    subTask.style.marginBottom = "5px";
-    subTask.textContent = text;
-    closeSpan.addEventListener("click", () => {
-      this._cards = this._cards.filter((card) => card.id != subTask.id);
-      localStorage.setItem("cards", JSON.stringify(this._cards));
-      subTask.remove();
-    });
-    subTask.addEventListener("mouseenter", () => {
-      subTask.appendChild(closeSpan);
-    });
-    subTask.addEventListener("mouseleave", () => {
-      closeSpan.remove();
+  btnClick(e, text) {
+    const taskBlock = e.target.closest(".task-block");
+    const createdTask = taskObj.buildTask(text);
+    createdTask.id = taskObj._idCounter;
+    taskBlock.querySelector(".tasks").appendChild(createdTask);
+    taskObj._tasks.push({
+      id: createdTask.id,
+      order: order(createdTask),
+      title: taskBlock.dataset.title,
+      text: text,
     });
 
-    return subTask;
-  }
-
-  btnClick(target) {
-    const textAddCard = document.querySelector("textarea");
-    const text = textAddCard.value;
-    const subTask = this.buildTask(text, target);
-    const id = performance.now();
-    subTask.id = id;
-    const addCardBlock = textAddCard.closest(".cards");
-    document
-      .querySelector(`div[data-title="${target}"`)
-      .querySelector(".tasks")
-      .appendChild(subTask);
-    this._cards.push({
-      id,
-      text,
-      target,
-      order: order(subTask),
-    });
-    localStorage.setItem("cards", JSON.stringify(this._cards));
-    addCardBlock.remove();
-  }
-
-  createCloseSpan() {
-    const closeSpan = document.createElement("span");
-    closeSpan.innerText = "⨷";
-    closeSpan.classList.add("close");
-    return closeSpan;
+    taskObj._idCounter++;
+    localStorage.setItem("cards", JSON.stringify(taskObj._tasks));
+    localStorage.setItem("idCounter", JSON.stringify(taskObj._idCounter));
+    e.target.parentElement.remove();
   }
 }

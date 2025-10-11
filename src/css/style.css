@@ -10,6 +10,7 @@ body {
 .task-block {
     background-color: rgb(222,226,229);
     flex: 1;
+    /* width: calc(30vw); */
 }
 
 .add-card {
@@ -26,32 +27,45 @@ body {
     cursor: pointer;
     color: rgb(142,157,167);
     position: absolute;
-    right: 0;
+    right: 10px;
     top: 0;
+    z-index: 101;
 }
+
 
 .task {
     position: relative;
     cursor: grab;
     z-index: 100;
+    margin-bottom: 5px;
+    border: 1px solid black;
 }
 
+.tasks {
+    min-height: 25px;
+    background-color: white;
+    padding: 5px;
+}
+
+.task-text {
+    overflow-wrap: break-word; 
+    overflow: overlay;
+    white-space: normal;
+    max-height: 100px;
+}
 .draggable {
     cursor: grabbing;
-    padding: 5px;
-    margin: 5px;
     background-color: #f0f0f0;
     border: 1px solid grey;
     position: absolute;
-    transform: rotate(10deg)
-
+    transform: rotate(10deg);
+    transform-origin: center;
+    transition: transform 0.5s ease;
+    z-index: 99;
+    box-sizing: border-box;
+    pointer-events: none;
 }
 
-.draggable:active   {
-    cursor: grabbing;
-    cursor: -moz-grabbing;
-    cursor: -webkit-grabbing;
-}
 
 .lie {
     border: 1px solid grey;

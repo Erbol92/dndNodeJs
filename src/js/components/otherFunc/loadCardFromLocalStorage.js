@@ -8,15 +8,7 @@ export function loadCards() {
       if (a.target > b.target) return 1;
       return a.order - b.order; // Сравниваем по order
     });
-    sortedCards.forEach((task) => {
-      const subTask = window.card.buildTask(task.text);
-      //
-      subTask.id = task.id;
-      document
-        .querySelector(`div[data-title=${task.target}]`)
-        .querySelector(".tasks")
-        .appendChild(subTask);
-      window.card._cards = cardsArray;
-    });
+    return sortedCards;
   }
+  return;
 }
